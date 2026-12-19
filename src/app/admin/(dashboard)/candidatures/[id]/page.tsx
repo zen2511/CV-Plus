@@ -13,14 +13,7 @@ export default async function CandidatDetailPage({
   params: Promise<{ id: string }>;
 }) {
   if (!AFFICHAGE_ACTIF) {
-    return (
-      <div className="mx-auto max-w-xl p-6">
-        <p className="text-lg font-medium text-slate-900">Fiche candidat</p>
-        <p className="text-sm text-slate-500">
-          L&apos;affichage des candidatures est désactivé.
-        </p>
-      </div>
-    );
+    return null;
   }
 
   const { id } = await params;
