@@ -4,11 +4,25 @@ import { prisma } from "@/lib/prisma";
 import ScoreBadge from "@/components/admin/ScoreBadge";
 import CandidateActions from "@/components/admin/CandidateActions";
 
+// Mettre true pour réafficher la fiche détail des candidats
+const AFFICHAGE_ACTIF = false;
+
 export default async function CandidatDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  if (!AFFICHAGE_ACTIF) {
+    return (
+      <div className="mx-auto max-w-xl p-6">
+        <p className="text-lg font-medium text-slate-900">Fiche candidat</p>
+        <p className="text-sm text-slate-500">
+          L&apos;affichage des candidatures est désactivé.
+        </p>
+      </div>
+    );
+  }
+
   const { id } = await params;
   const candidat = await prisma.candidat.findUnique({
     where: { id },
