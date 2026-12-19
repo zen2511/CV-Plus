@@ -4,6 +4,9 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
+// Mettre true pour réafficher les données du dashboard
+const AFFICHAGE_ACTIF = false;
+
 const JOURS = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
 
 
@@ -48,6 +51,17 @@ async function getStats() {
 }
 
 export default async function DashboardPage() {
+  if (!AFFICHAGE_ACTIF) {
+    return (
+      <div className="p-6">
+        <p className="text-lg font-medium text-slate-900">Dashboard</p>
+        <p className="text-sm text-slate-500">
+          L&apos;affichage des données est désactivé.
+        </p>
+      </div>
+    );
+  }
+
   const { total, enAttente, acceptes, refuses, meilleurs, counts, labels } =
     await getStats();
   const maxCount = Math.max(1, ...counts);
