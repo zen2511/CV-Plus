@@ -2,11 +2,25 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
+// Mettre true pour réafficher les candidatures acceptées
+const AFFICHAGE_ACTIF = false;
+
 const JOURS = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
 import ScoreBadge from "@/components/admin/ScoreBadge";
 import DeleteCandidatButton from "@/components/admin/DeleteCandidatButton";
 
 export default async function AcceptesPage() {
+  if (!AFFICHAGE_ACTIF) {
+    return (
+      <div className="p-6">
+        <p className="text-lg font-medium text-slate-900">CV acceptés</p>
+        <p className="text-sm text-slate-500">
+          L&apos;affichage des candidatures est désactivé.
+        </p>
+      </div>
+    );
+  }
+
   const candidats = await prisma.candidat.findMany({
     where: { statut: "ACCEPTE" },
     orderBy: { dateTraite: "desc" },
