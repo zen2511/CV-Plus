@@ -11,14 +11,7 @@ import DeleteCandidatButton from "@/components/admin/DeleteCandidatButton";
 
 export default async function AcceptesPage() {
   if (!AFFICHAGE_ACTIF) {
-    return (
-      <div className="p-6">
-        <p className="text-lg font-medium text-slate-900">CV acceptés</p>
-        <p className="text-sm text-slate-500">
-          L&apos;affichage des candidatures est désactivé.
-        </p>
-      </div>
-    );
+    return null;
   }
 
   const candidats = await prisma.candidat.findMany({
