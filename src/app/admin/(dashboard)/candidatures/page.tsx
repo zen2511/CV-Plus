@@ -3,6 +3,9 @@ import CandidatureRow from "@/components/admin/CandidatureRow";
 import CandidatureFilters from "@/components/admin/CandidatureFilters";
 import type { Prisma } from "@prisma/client";
 
+// Mettre true pour réafficher les candidatures
+const AFFICHAGE_ACTIF = false;
+
 interface SearchParams {
   q?: string;
   ville?: string;
@@ -69,6 +72,19 @@ export default async function CandidaturesPage({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
+  if (!AFFICHAGE_ACTIF) {
+    return (
+      <div className="p-6">
+        <p className="text-lg font-medium text-slate-900">
+          Candidatures reçues
+        </p>
+        <p className="text-sm text-slate-500">
+          L&apos;affichage des candidatures est désactivé.
+        </p>
+      </div>
+    );
+  }
+
   const params = await searchParams;
   const [{ villes, diplomes }, candidats, total] = await Promise.all([
     getFiltres(),
@@ -88,7 +104,7 @@ export default async function CandidaturesPage({
         {candidats.length} résultat{candidats.length > 1 ? "s" : ""} sur {total} CV reçus
       </p>
 
-            <CandidatureFilters
+      <CandidatureFilters
         villes={villes}
         diplomes={diplomes}
         defaultValues={{
@@ -100,7 +116,7 @@ export default async function CandidaturesPage({
           niveau: params.niveau ?? "",
         }}
       />
-           <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2">
         {candidats.length === 0 && (
           <p className="text-sm text-slate-400">Aucune candidature ne correspond à ces filtres.</p>
         )}
