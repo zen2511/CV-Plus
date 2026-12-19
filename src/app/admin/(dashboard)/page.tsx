@@ -28,7 +28,7 @@ async function getStats() {
   since.setHours(0, 0, 0, 0);
 
   const recents = await prisma.candidat.findMany({
-    where: { dateEnvoi: { gte: since } },
+    where: { dateEnvoi: { gte on since } },
     select: { dateEnvoi: true },
   });
 
@@ -52,14 +52,7 @@ async function getStats() {
 
 export default async function DashboardPage() {
   if (!AFFICHAGE_ACTIF) {
-    return (
-      <div className="p-6">
-        <p className="text-lg font-medium text-slate-900">Dashboard</p>
-        <p className="text-sm text-slate-500">
-          L&apos;affichage des données est désactivé.
-        </p>
-      </div>
-    );
+    return null;
   }
 
   const { total, enAttente, acceptes, refuses, meilleurs, counts, labels } =
