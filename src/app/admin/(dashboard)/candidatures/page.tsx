@@ -73,16 +73,7 @@ export default async function CandidaturesPage({
   searchParams: Promise<SearchParams>;
 }) {
   if (!AFFICHAGE_ACTIF) {
-    return (
-      <div className="p-6">
-        <p className="text-lg font-medium text-slate-900">
-          Candidatures reçues
-        </p>
-        <p className="text-sm text-slate-500">
-          L&apos;affichage des candidatures est désactivé.
-        </p>
-      </div>
-    );
+    return null;
   }
 
   const params = await searchParams;
