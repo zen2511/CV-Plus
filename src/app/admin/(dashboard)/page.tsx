@@ -28,7 +28,7 @@ async function getStats() {
   since.setHours(0, 0, 0, 0);
 
   const recents = await prisma.candidat.findMany({
-    where: { dateEnvoi: { gte on since } },
+    where: { dateEnvoi: { gte: since } },
     select: { dateEnvoi: true },
   });
 
